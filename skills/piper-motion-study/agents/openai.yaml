@@ -1,0 +1,4 @@
+interface:
+  display_name: "PiPER 동작 비교"
+  short_description: "왼팔 Isaac Sim 궤적과 지연 실험을 재현하고 결과를 검산합니다"
+  default_prompt: "$piper-motion-study 스킬로 최근 시뮬레이션의 동작 시간과 저크, 안착 결과를 비교해줘."

@@ -1,0 +1,1 @@
+{"mode":"autorl", "search":"reward", "rounds":2, "envs":32, "iterations":8, "seed":7, "span_mm":12, "lr":0.003, "reach":1, "grasp":2, "lift":4, "goal":"큐브 들기 보상 자동 비교"}

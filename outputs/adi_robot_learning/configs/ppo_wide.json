@@ -1,0 +1,1 @@
+{"mode":"train", "seed":42, "envs":64, "iterations":20, "lr":0.003, "span_mm":32, "reach":1, "grasp":2, "lift":4}

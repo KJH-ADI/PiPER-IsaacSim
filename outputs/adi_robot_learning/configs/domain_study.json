@@ -1,0 +1,12 @@
+{
+  "version": "piper-domain-v4.1",
+  "seeds": [7,19,42,73,101],
+  "variants": ["mixed","nominal"],
+  "train": {"iterations":65,"envs":128,"profile":"standard","lr":0.003},
+  "primary": [730481,856143,102497,650347,498031,529614,617058,965302],
+  "stress": [429830,518260,311053,675943],
+  "faults": [204813],
+  "factorial": [703519,504763,965430,615030],
+  "camera": [311477,715940],
+  "bootstrap": {"seed":888013,"draws":10000}
+}

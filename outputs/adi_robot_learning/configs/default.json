@@ -1,0 +1,10 @@
+{
+  "mode": "scene", "task": "lift", "place_version":3, "randomization": "xy_yaw",
+  "split":"probe", "batches":1, "suite":"all", "replay_index":0,
+  "cube_x": 0.3, "cube_y": -0.13, "size": 0.04, "yaw": 0,
+  "mass": 0.025, "friction": 0.9, "width": 0.07,
+  "tray_x": 0.30, "tray_y": 0.13, "light": 900,
+  "span_mm": 12, "envs": 32, "iterations": 40, "lr": 0.003, "seed": 42,
+  "reach": 1, "grasp": 2, "lift": 4,
+  "rounds": 2, "search": "reward", "goal": "큐브 들어 올리기", "source": ""
+}

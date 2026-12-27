@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "labels": ["xy_yaw", "fixed", "xy", "yaw"],
+  "seeds": [7, 19, 42, 73, 101],
+  "train": {
+    "envs": 128, "iterations": 40, "lr": 0.003, "reach": 1, "grasp": 2, "lift": 4
+  },
+  "test": {
+    "envs": 128, "batches": 3, "seed": 661902, "split": "test", "replay_index": 0
+  },
+  "bootstrap": {"seed": 52025, "draws": 10000}
+}

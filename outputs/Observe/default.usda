@@ -1,0 +1,175 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @../Workbench/default.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Box"
+    {
+        over "Bottom"
+        {
+            color3f[] primvars:displayColor = [(0.78, 0.91, 0.99)]
+            float xformOp:rotateZ = 1.674881
+            float3 xformOp:scale = (0.14380261, 0.09210003, 0.003)
+            double3 xformOp:translate = (0.39361936950683596, -0.2323954086303711, -0.016668829388296863)
+        }
+
+        over "XM"
+        {
+            color3f[] primvars:displayColor = [(0.78, 0.91, 0.99)]
+            float xformOp:rotateZ = 1.674881
+            float3 xformOp:scale = (0.003, 0.09210003, 0.047572296)
+            double3 xformOp:translate = (0.323248137089667, -0.23445309985214732, 0.008617318986671098)
+        }
+
+        over "XP"
+        {
+            color3f[] primvars:displayColor = [(0.78, 0.91, 0.99)]
+            float xformOp:rotateZ = 1.674881
+            float3 xformOp:scale = (0.003, 0.09210003, 0.047572296)
+            double3 xformOp:translate = (0.46399060192400493, -0.23033771740859485, 0.008617318986671098)
+        }
+
+        over "YM"
+        {
+            color3f[] primvars:displayColor = [(0.78, 0.91, 0.99)]
+            float xformOp:rotateZ = 1.674881
+            float3 xformOp:scale = (0.13780262, 0.003, 0.047572296)
+            double3 xformOp:translate = (0.39492147848358317, -0.27692639193119106, 0.008617318986671098)
+        }
+
+        over "YP"
+        {
+            color3f[] primvars:displayColor = [(0.78, 0.91, 0.99)]
+            float xformOp:rotateZ = 1.674881
+            float3 xformOp:scale = (0.13780262, 0.003, 0.047572296)
+            double3 xformOp:translate = (0.39231726053008875, -0.1878644253295511, 0.008617318986671098)
+        }
+    }
+
+    over "Piper"
+    {
+        over "arm_base"
+        {
+            matrix4d xformOp:transform:recorded = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "link1"
+        {
+            matrix4d xformOp:transform:recorded = ( (-0.5286933520338225, -0.8488129591685607, 0, 0), (0.8488129591685607, -0.5286933520338225, 0, 0), (0, 0, 1, 0), (0, 0, 0.12300000339746475, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "link2"
+        {
+            matrix4d xformOp:transform:recorded = ( (-0.7752699037805199, 0.482891808028246, 0.4071515967402662, 0), (0.34559645639843717, -0.2152567193956013, 0.9133607019053901, 0), (0.528696385599934, 0.8488111842477624, -0.000003735412862582166, 0), (0, 0, 0.12300000339746475, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "link3"
+        {
+            matrix4d xformOp:transform:recorded = ( (-0.8483776685630445, 0.528426614571492, 0.031952131128044015, 0), (0.02712316371245571, -0.016889836406057818, 0.9994894977079171, 0), (0.528696385599934, 0.8488111842477624, -0.000003735412862582166, 0), (-0.20992343939779678, 0.13075499682239114, 0.2646972551379756, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "link4"
+        {
+            matrix4d xformOp:transform:recorded = ( (-0.13207640941775423, 0.08227029325509752, 0.9878196988726851, 0), (-0.528699460790874, -0.8488093482921463, 0.0000031168475951064842, 0), (0.8384706117935727, -0.5222593762830167, 0.15560388141279208, 0), (-0.002579567301481983, 0.0016075959097605896, 0.32543714978005045, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "link5"
+        {
+            matrix4d xformOp:transform:recorded = ( (0.4868740002810561, -0.30325424821671765, 0.8191403659969718, 0), (0.6952943124964368, -0.43307838499318496, -0.5735934000724592, 0), (0.5286964061326951, 0.8488113099303563, -0.0000036886449455845917, 0), (-0.002579567301481983, 0.0016075959097605896, 0.32543714978005045, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "link6"
+        {
+            matrix4d xformOp:transform:recorded = ( (0.5286945969669422, 0.848812507008573, -0.0000066815890915283944, 0), (0.4868733821197217, -0.3032495796722606, 0.8191425345141478, 0), (0.6952961241562694, -0.4330795134037345, -0.5735904559624874, 0), (0.0614411122887395, -0.03660019513842735, 0.273240146208345, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "camera_link"
+        {
+            matrix4d xformOp:transform:recorded = ( (0.48578491907389504, -0.3022619581524165, -0.8201531389615717, 0), (0.5290821082345628, 0.8485707096122651, 0.0006456451245723649, 0), (0.6957625329815591, -0.43424205716929004, 0.5721440158615163, 0), (0.11615754171678981, -0.08423674528634276, 0.3123350892383623, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "link7"
+        {
+            matrix4d xformOp:transform:recorded = ( (0.4868714789455148, -0.30325260752130495, 0.8191426175476079, 0), (0.6952980878710203, -0.43307645303403947, -0.5735904901754362, 0), (0.5286939121226535, 0.8488130038263038, -0.000001651967148133004, 0), (0.15532694890829707, -0.09507892244046834, 0.1957882261356132, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "link8"
+        {
+            matrix4d xformOp:transform:recorded = ( (0.4868714987897844, -0.3032527603402424, 0.8191425491786744, 0), (-0.6952942433272754, 0.4330826254005307, 0.5735904901268493, 0), (-0.5286989681541311, -0.8488098545729482, 0.000005822983352397133, 0), (0.15532694890829707, -0.09507892244046834, 0.1957882261356132, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:recorded"]
+        }
+
+        over "joints"
+        {
+            over "joint1"
+            {
+                float drive:angular:physics:targetPosition = -31.917
+            }
+
+            over "joint2"
+            {
+                float drive:angular:physics:targetPosition = 22.026
+            }
+
+            over "joint3"
+            {
+                float drive:angular:physics:targetPosition = -25.979
+            }
+
+            over "joint4"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "joint5"
+            {
+                float drive:angular:physics:targetPosition = 43.953
+            }
+
+            over "joint6"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "joint7"
+            {
+                float drive:linear:physics:targetPosition = 0
+            }
+
+            over "joint8"
+            {
+                float drive:linear:physics:targetPosition = 0
+            }
+        }
+    }
+
+    over "Table"
+    {
+        color3f[] primvars:displayColor = [(0.135, 0.115, 0.104)]
+    }
+
+    over "Markers"
+    {
+        over "BoxCorner"
+        {
+            double3 xformOp:translate = (0.32184, -0.18644, -0.018143829)
+        }
+    }
+}
+
