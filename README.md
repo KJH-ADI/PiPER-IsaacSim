@@ -6,7 +6,7 @@
 |---|---|
 |현재 연구와 다음 실험|[연구 기록](docs/STATUS.md) · [실험 목록](docs/INDEX.md)|
 |원래 연구 계획|[계획 PDF](outputs/PiPER_Research_Plan.pdf)|
-|최근 두 방식 비교|[요약](outputs/Piper108/stats.md) · [조건](outputs/Piper108/README.md) · [개별 결과](outputs/Piper108/results.csv)|
+|최근 두 방식 비교|[로컬 재생](outputs/Piper108/index.html) · [요약](outputs/Piper108/stats.md) · [조건](outputs/Piper108/README.md) · [개별 결과](outputs/Piper108/results.csv)|
 |동작 후보 탐색|[첫 비교](outputs/PiperMotionStudy/README.md) · [재생](outputs/PiperMotionStudy/index.html)|
 |기존 시뮬레이션 플랫폼|[실행 안내](outputs/adi_robot_learning/README.md)|
 |원본 환경과 빈 작업대|[V1.0](outputs/V1.0/) · [Empty](outputs/Empty/) · [Observe](outputs/Observe/)|
@@ -19,4 +19,4 @@
 
 ## 다음 실험
 
-이 폴더에서 `python3 tools/new_run.py 이름`으로 새 기록을 만들고 실험한 코드 버전과 환경, 시드, 입력 모델, 평가 기준을 기록한다. 실제 실행 코드가 상대 경로를 사용하는 경우 outputs 아래에 별도 실행 폴더를 두고 실험 기록에서 연결한다. `python3 tools/index.py`로 목록을 갱신한다. 실험을 마치면 변경한 코드와 요약만 검토해 커밋한다.
+새 공통 코드는 src/, 설정은 configs/를 쓴다. 이 폴더에서 `python3 tools/new_run.py 이름`으로 새 기록을 만들고 실험한 코드 버전과 환경, 시드, 입력 모델, 평가 기준을 기록한다. 실제 실행 코드가 상대 경로를 사용하는 경우 outputs 아래에 별도 실행 폴더를 두고 실험 기록에서 연결한다. `python3 tools/index.py`로 목록을 갱신한다. 실험을 마치면 변경한 코드와 요약만 검토해 커밋한다.

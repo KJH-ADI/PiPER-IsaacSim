@@ -20,3 +20,16 @@
 *.zip
 *.pyc
 __pycache__/
+!/src/
+!/configs/
+!/experiments/**/run.py
+!/experiments/**/config.json
+*.mp4
+*.mkv
+*.mov
+*.npy
+*.safetensors
+*.bag
+*.db3
+*.ckpt
+*.pth
