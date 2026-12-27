@@ -1,0 +1,19 @@
+trial,slot,servo,condition,tray_mm,first,first_gap,retry,second_gap,realign_mm,stops,success,reason,sim_s,retry_delay_s
+1,5,True,move,0.8172927515785399,False,14.12,True,25.25,51.66,1,True,,28.75,11.35
+2,5,False,move,0.479175545928552,False,14.12,True,25.26,51.69,1,True,,28.75,11.35
+3,1,True,normal,0.6352373408449158,True,25.26,False,,,0,True,,17.4,
+4,1,False,normal,0.42690885347067936,True,25.27,False,,,0,True,,17.4,
+5,3,True,open,0.8268541314718643,False,52.81,True,24.9,0.07,1,True,,28.75,11.35
+6,3,False,open,0.8232584067680864,False,52.73,True,25.27,0.13,1,True,,28.75,11.35
+7,6,True,normal,0.45834407968915075,True,25.26,False,,,0,True,,17.4,
+8,6,False,normal,1.5315814048308303,True,25.27,False,,,0,True,,17.4,
+9,9,True,move,0.650986590862214,False,14.04,True,25.26,52.18,1,True,,28.75,11.35
+10,9,False,move,0.4826950324163568,False,14.04,True,25.26,52.18,1,True,,28.75,11.35
+11,4,True,repeat,0.767586645421514,False,52.49,True,52.5,0.02,2,False,retry limit,19.45,11.35
+12,4,False,repeat,0.8922662241227147,False,52.49,True,52.5,0.02,2,False,retry limit,19.45,11.35
+13,2,True,normal,0.8289512153179229,True,25.27,False,,,0,True,,17.4,
+14,2,False,normal,0.43958605696202235,True,25.27,False,,,0,True,,17.4,
+15,8,True,move,1.5054554070599095,False,13.87,True,25.26,52.07,1,True,,28.75,11.35
+16,8,False,move,0.44879497132193336,False,13.87,True,25.25,52.07,1,True,,28.75,11.35
+17,7,True,open,0.4496494957554813,False,52.32,True,25.26,0.08,1,True,,28.75,11.35
+18,7,False,open,0.4783111503362407,False,52.32,True,25.26,0.08,1,True,,28.75,11.35

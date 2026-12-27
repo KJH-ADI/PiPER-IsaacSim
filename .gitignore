@@ -33,3 +33,13 @@ __pycache__/
 *.db3
 *.ckpt
 *.pth
+/docs/INDEX.md
+/docs/STATUS.md
+/docs/BACKUP.md
+/tools/index.py
+/tools/login-device.sh
+/tools/publish.sh
+/tools/snapshot.sh
+/tools/recover.py
+/tools/backup-excludes
+/src/README.md
