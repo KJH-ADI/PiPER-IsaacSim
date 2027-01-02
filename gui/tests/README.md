@@ -1,5 +1,7 @@
 # GUI 검증
 
+[장비 없이 시작하기](../../docs/02_Installation.md) · [합성 RGB-D 실습](../../examples/README.md)
+
 [소스 안내](../src/README.md) · [복원 조건](../RESTORE.md) · [실물 기록](../VALIDATION.md)
 
 아래 명령은 저장소 최상위에서 시작한다. 테스트 스크립트는 이 폴더에 있고, 설정과 화면 파일은 작업 디렉터리인 `gui/src`에서 읽는다.

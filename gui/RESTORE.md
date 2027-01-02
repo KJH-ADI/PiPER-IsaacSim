@@ -1,5 +1,7 @@
 # 실행 환경과 보존 범위
 
+[장비 없이 시작하기](../docs/02_Installation.md) · [합성 RGB-D 실습](../examples/README.md)
+
 [실물 연구 홈](README.md) · [모의 검증](tests/README.md)
 
 현재 main 브랜치는 실행 파일과 데이터를 `gui/src/`에, 테스트를 `gui/tests/`에 둔다. 기존 V3.14·V4.2 태그에서는 두 종류의 파일이 모두 `gui/`에 있다. **실물 실행 진입점은 두 구조 모두 `gui/combined.sh`다.**

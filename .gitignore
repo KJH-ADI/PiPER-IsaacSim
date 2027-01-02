@@ -45,3 +45,8 @@ __pycache__/
 /src/README.md
 
 !/gui/
+
+!/examples/
+!/media/
+/.venv/
+/*.html

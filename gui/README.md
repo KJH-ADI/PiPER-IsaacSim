@@ -1,5 +1,7 @@
 # PiPER Vision Pick
 
+[장비 없이 시작하기](../docs/02_Installation.md) · [합성 RGB-D 실습](../examples/README.md)
+
 **V4.2 · 한 번 승인하면 큐브 한 개를 옮기고 다음 촬영을 기다린다.**
 
 [버전별 개발 과정](docs/README.md)　·　[실물 실험 결과](VALIDATION.md)　·　[소스 코드](src/README.md)　·　[복원 방법](RESTORE.md)

@@ -1,22 +1,27 @@
 # PiPER | 손목 카메라로 큐브 옮기기
 
-PiPER 왼팔이 손목 카메라로 큐브를 찾아 집고 상자에 옮기는 과정을 연구한다. 실물에서는 **다음 동작을 시작할 조건**을, Isaac Sim에서는 **놓은 큐브의 안정성**을 확인했다.
+PiPER 왼팔이 큐브 하나를 찾아 집고 상자 위에서 놓은 뒤 준비 자세로 돌아온다. **처음이라면 로봇 없이** 아래 예제로 큐브를 인식하고 일곱 단계의 목표 자세를 확인할 수 있다.
 
-| 연구 | 실험 결과 | 자세히 보기 |
+[**설치하고 실행하기**](docs/02_Installation.md)　·　[**예제와 예상 출력**](examples/README.md)　·　[**전체 안내서**](docs/README.md)
+
+![합성 영상에서 검출한 초록 큐브를 기준 위치와 비교한 뒤 저장된 목표 자세를 재생하는 과정](media/vision-pick.svg)
+
+## 처음 따라 하기
+
+Python 3.12 가상환경에서 저장소 최상위를 기준으로 실행한다. [Windows와 Linux 설치 과정](docs/02_Installation.md)에는 다운로드부터 환경 구성까지 포함돼 있다.
+
+```bash
+python -m pip install -r examples/requirements.txt
+python examples/demo.py --html replay.html
+```
+
+`replay.html`을 열고 **닫기**와 **인양**을 차례로 펼쳐 본다. 영상의 위치와 방향은 V4 인식기가 계산한다. 관절각은 고정된 예제에 맞춰 저장한 값을 재생한다. 실물 명령은 보내지 않는다.
+
+## 두 가지 연구
+
+| 연구 | 확인한 결과 | 기록 |
 |---|---|---|
-| [**실물 로봇 · V4.2**](gui/README.md) | 6회 요청 중 2회는 접근 전 차단, 이동한 4회는 모두 복귀 | [개발 과정](gui/docs/README.md) · [실측표](gui/VALIDATION.md) |
-| [**Isaac Sim**](docs/ISAAC_SIM.md) | 405개 중 안정적으로 놓인 큐브는 복귀 방식에 따라 389개와 374개 | [단계별 연구](docs/PHASES.md) · [평가표](outputs/Piper108/results.csv) |
+| [실물 로봇 · V4.2](gui/README.md) | 6회 요청 중 2회는 접근 전 차단, 이동한 4회는 모두 복귀 | [V1–V5 개발 과정](gui/docs/README.md) · [실측표](gui/VALIDATION.md) |
+| [Isaac Sim](docs/ISAAC_SIM.md) | 405개 중 안정적으로 놓인 큐브는 복귀 방식에 따라 389개와 374개 | [단계별 연구](docs/PHASES.md) · [평가표](outputs/Piper108/results.csv) |
 
-## 실물 연구는 어떻게 발전했나
-
-[**V1–V2**](gui/docs/V1-V2.md)에서 카메라 좌표를 관절 명령으로 바꿨다. [**V3**](gui/docs/V3.md)에서는 그리퍼가 물체에 닿아 멈춘 뒤 파지를 따로 확인했다. [**V4**](gui/docs/V4.md)는 이 판단을 자동화해 한 번 승인하면 큐브 하나를 옮기고 돌아온다.
-
-**다음 실험**　[V5에서 색과 크기가 다른 물체를 하나씩 시험할 계획이다.](gui/docs/V5.md)
-
-<details>
-<summary>소스 코드와 실험 자료</summary>
-
-- 실물 GUI　[실행 코드](gui/src/README.md) · [테스트](gui/tests/README.md) · [버전별 릴리스](https://github.com/KJH-ADI/PiPER-IsaacSim/releases)
-- 시뮬레이션　[연구 계획 PDF](outputs/PiPER_Research_Plan.pdf) · [실험 자료](outputs/) · [분석 도구](tools/)
-
-</details>
+[실행 코드](gui/src/README.md) · [테스트](gui/tests/README.md) · [릴리스](https://github.com/KJH-ADI/PiPER-IsaacSim/releases) · [V5 연구 계획](gui/docs/V5.md)
