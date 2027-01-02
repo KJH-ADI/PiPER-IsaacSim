@@ -1,5 +1,14 @@
 # PiPER-IsaacSim
 
+| 연구 | 무엇을 검증했나 | 기록 |
+|---|---|---|
+| Isaac Sim | 여러 큐브의 이동과 상자 안 안착 | [페이즈별 실험](docs/PHASES.md) |
+| [실물 GUI](gui/README.md) | 25 mm 큐브 한 개를 집고 놓은 뒤 복귀 | [V3 수동 7단계](gui/docs/V3.md) · [V4 자동 1회](gui/docs/V4.md) · [실물 결과](gui/VALIDATION.md) |
+
+실물 복귀 완료만으로 큐브가 상자 안에 안정적으로 안착했는지는 알 수 없다. 아래 수치는 Isaac Sim 실험 결과다.
+
+## Isaac Sim 연구
+
 **목표**　왼쪽 PiPER 팔이 손목 카메라로 큐브와 흰 상자를 찾고, 여러 개를 끊김 없이 옮기는 동작을 검증한다.
 
 [페이즈별 연구 기록](docs/PHASES.md) · [처음 세운 계획](outputs/PiPER_Research_Plan.pdf) · [최근 162회 결과](outputs/Piper108/results.csv)

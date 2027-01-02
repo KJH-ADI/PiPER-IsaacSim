@@ -1,0 +1,242 @@
+"""Controller B with V1 live camera and guarded manual preparation."""
+
+import sys, subprocess, time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+V1 = HERE.parent / "PiPER_GUI_V1"
+sys.path.insert(0, str(V1))
+from app import App, W, C, button, HOME, OPEN_MM, np, tcp, Monitor
+from hardware.device import Encoder
+from pose_file import parse, KEYS, NAMES, ORDER
+from scripts.joint_control_window import JointControlWindow
+
+
+def occupied():
+    try:
+        rows = subprocess.check_output(
+            ["ps", "-eo", "comm=,args="], text=True, timeout=1
+        )
+    except Exception:
+        return True
+    for row in rows.splitlines():
+        parts = row.strip().split(None, 1)
+        if (
+            len(parts) == 2
+            and parts[0].startswith(("python", "piper"))
+            and any(
+                name in parts[1].lower()
+                for name in (
+                    "teleop",
+                    "/piper_ui.py",
+                    "/shared_ui.py",
+                    "/piper_gui_v1/app.py",
+                )
+            )
+        ):
+            return True
+    return False
+
+
+class Combined(App):
+    def __init__(self):
+        self.preview_rows = None
+        self.sharing = occupied() if "--test" not in sys.argv else True
+        self.next_check = 0.0
+        self.ui_ready = False
+        super().__init__()
+        self.setWindowTitle("PiPER Controller B   /   손목 카메라와 수동 제어")
+        self.findChild(W.QLabel, "title").setText("PiPER   /   Controller B")
+        for l in self.findChildren(W.QLabel):
+            if "MANUAL V1" in l.text():
+                l.hide()
+            if "목표 1회 전송" in l.text():
+                self.legend = l
+        self.ready.setText("② 준비 자세 + 37 mm")
+        self.advanced.setText("개별 조작")
+        self.sample.setVisible(not self.arm)
+        row = self.layout().itemAt(1).layout()
+        self.load_b = button("저장 자세 미리보기", self.choose_file)
+        row.insertWidget(4, self.load_b)
+        self.exit_b = button("미리보기 종료", self.clear_preview)
+        row.insertWidget(5, self.exit_b)
+        self.range_ref = JointControlWindow(None)
+        self.range_ref.hide()
+        self.ui_ready = True
+        self.sync()
+        # A saved scene must be requested explicitly, never armed on startup.
+        self.load_b.setToolTip(
+            "이전 촬영 목표는 검증 전용입니다. 준비 이동은 미리보기 밖에서 사용합니다."
+        )
+
+    def clear_plan(self):
+        self.preview_rows = None
+        super().clear_plan()
+
+    def clear_preview(self):
+        self.clear_plan()
+        self.view.q = self.q
+        self.coords.setText("준비 자세에서 촬영 후 인식하세요")
+        self.sync()
+
+    def choose_file(self):
+        path, _ = W.QFileDialog.getOpenFileName(
+            self, "저장된 목표 5개 · 미리보기 전용", str(V1 / "logs"), "JSON (*.json)"
+        )
+        if path:
+            self.load_preview(Path(path))
+
+    def load_preview(self, path):
+        if self.busy or self.step or self.locked:
+            return
+        self.clean()
+        self.live = bool(self.arm)
+        try:
+            rows = parse(path.read_bytes(), self.range_ref.joint_ranges)
+            self.preview_rows = np.asarray(rows, dtype=float) / 1000.0
+            self.order = 0
+            self.view.routes = []
+            prev = HOME
+            for i, q in enumerate(self.preview_rows):
+                self.show_pose(i, q)
+            for j in ORDER:
+                q = self.preview_rows[j]
+                self.view.routes.append(
+                    np.array([tcp(x) for x in np.linspace(prev, q, 36)])
+                )
+                prev = q
+            self.info.setText(
+                f"{path.name[:32]}   ·   {time.strftime('%m/%d %H:%M:%S', time.localtime(path.stat().st_mtime))}   ·   저장 당시 목표     ① → ② → ① → ③ → ④ → ③ → ⑤"
+            )
+            self.coords.setText(
+                "실시간 영상과 저장 좌표는 별개입니다."
+                if self.arm
+                else "저장 좌표 미리보기"
+            )
+            self.note("B · 저장 자세 5개 로드 · 실물 송신 없음")
+        except Exception as e:
+            self.clear_plan()
+            self.note(f"파일 확인 필요 · {e}")
+        self.sync()
+
+    def permit(self):
+        return not self.sharing and not occupied() and self.preview_rows is None
+
+    def ask_control(self):
+        if not self.permit():
+            self.note("다른 제어기 또는 저장 자세 미리보기 · 제어 준비 차단")
+            return
+        super().ask_control()
+
+    def acquire_left(self):
+        if not self.permit():
+            self.note("다른 제어기 확인 필요 · 송신 차단")
+            return False
+        return super().acquire_left()
+
+    def prepare(self, arm_only=False):
+        if not self.permit():
+            return
+        return super().prepare(arm_only)
+
+    def prepare_width(self):
+        if self.permit():
+            return super().prepare_width()
+
+    def action(self, a):
+        if self.busy or self.locked:
+            return
+        if self.preview_rows is not None:
+            if not isinstance(a, int) or a not in range(5):
+                return
+            q = self.preview_rows[a]
+            try:
+                # Encoder uses V1's private in-memory buffer only, no device.
+                mode, targets = Encoder().goal(q, 5)
+                assert len(mode) == 1 and len(targets) == 3
+            except Exception as e:
+                self.note(f"모의 검증 실패 · {e}")
+                return
+            if self.order < len(ORDER) and ORDER[self.order] == a:
+                self.order += 1
+            self.table.selectRow(a)
+            self.note(f"{NAMES[a]} · 모의 목표 1세트 확인 · 미전송")
+            self.sync()
+            return
+        if self.arm and not self.permit():
+            return
+        super().action(a)
+
+    def sync(self):
+        super().sync()
+        if not self.ui_ready:
+            return
+        preview = self.preview_rows is not None
+        self.load_b.setEnabled(not self.busy and not self.locked and self.step == 0)
+        self.exit_b.setVisible(preview)
+        self.exit_b.setEnabled(not self.busy)
+        self.sample.setVisible(not self.arm)
+        self.legend.setText(
+            "저장 자세 · 모의 검증 전용" if preview else "목표 1회 전송 · 도착 확인"
+        )
+        for b in self.moves:
+            b.setText("목표 검증" if preview else ("이동" if self.arm else "모의 이동"))
+        if self.arm:
+            self.mode.setText(
+                "왼팔 · 수신 전용"
+                if isinstance(self.arm, Monitor)
+                else "왼팔 · 수동 제어"
+            )
+        if preview or (self.arm and self.sharing):
+            for b in [
+                self.query,
+                self.off_button,
+                self.arm_only,
+                self.ready,
+                self.jawprep,
+                self.speed,
+                self.closejaw,
+                self.openjaw,
+                *self.moves,
+            ]:
+                b.setEnabled(False)
+        if preview:
+            for b in self.moves:
+                b.setEnabled(not self.busy and not self.locked)
+            self.view.highlight = self.order if self.order < len(ORDER) else -1
+            self.progress.setText(f"모의   {self.order} / 7")
+            self.view.update()
+        if self.arm and self.sharing:
+            self.status.setText("다른 제어 프로그램 실행 중 · 송신 차단")
+        elif preview:
+            self.status.setText("저장 목표 미리보기 · 실물 송신 차단")
+
+    def tick(self):
+        super().tick()
+        if not self.ui_ready or not self.arm:
+            return
+        if not self.busy and time.monotonic() > self.next_check:
+            self.next_check = time.monotonic() + 2
+            state = occupied()
+            if state != self.sharing:
+                self.sharing = state
+                self.sync()
+        if self.sharing or self.preview_rows is not None:
+            self.off_button.setEnabled(False)
+        if self.sharing:
+            self.status.setText("다른 제어 프로그램 실행 중 · 송신 차단")
+        if self.cam.error:
+            self.coords.setText("카메라 확인 필요 · " + str(self.cam.error)[:60])
+
+
+if __name__ == "__main__":
+    app = W.QApplication([])
+    app.setStyle("Fusion")
+    app.setStyleSheet((V1 / "style.qss").read_text())
+    win = Combined()
+    win.show()
+    if "--test" in sys.argv:
+        from test_gui import run
+
+        run(win, app)
+    sys.exit(app.exec_())

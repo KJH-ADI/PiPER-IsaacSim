@@ -1,0 +1,14 @@
+{
+  "remote.portsAttributes": {
+    "8743": {
+      "label": "PiPER V4",
+      "onAutoForward": "silent",
+      "requireLocalPort": true
+    },
+    "8744": {
+      "label": "PiPER 모의",
+      "onAutoForward": "silent",
+      "requireLocalPort": true
+    }
+  }
+}

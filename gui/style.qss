@@ -1,0 +1,18 @@
+QWidget{font:14px "Noto Sans CJK KR";color:#e3edf4;background:#0c131d}
+QFrame#card{border:1px solid #2d3c4b;background:#141f2b;border-radius:12px}
+QLabel{background:transparent}
+QLabel#title{font:bold 24px "DejaVu Sans";color:#eff6fd}
+QLabel#head{font-size:17px;font-weight:bold}
+QLabel#muted{color:#99aec0;font-size:13px}
+QLabel#accent{color:#7ee6d3}
+QLabel#tag{background:#20374a;color:#a2d6fc;padding:7px 14px;border-radius:6px}
+QPushButton,QComboBox,QDoubleSpinBox{background:#243448;border:1px solid #3c536b;border-radius:6px;padding:6px 14px;font-weight:bold}
+QPushButton:hover{background:#34516b}
+QPushButton#go:enabled{background:#50d9be;color:#062825;border:1px solid #5cebd1}
+QPushButton#go:hover{background:#9bf8df}
+QPushButton#stop:enabled{background:#c6374b;color:white}
+QPushButton:disabled,QComboBox:disabled{background:#182534;color:#75899c;border-color:#263648}
+QTableWidget,QPlainTextEdit{border:0;background:#101923;alternate-background-color:#192635;selection-background-color:#254451}
+QPlainTextEdit{padding:5px;font-size:13px;color:#aac1d5}
+QHeaderView::section{background:#203044;border:none;color:#b7cbdc;padding:5px}
+QPushButton#manual:enabled{background:#ffbd63;color:#281800;border:1px solid #ffc981}

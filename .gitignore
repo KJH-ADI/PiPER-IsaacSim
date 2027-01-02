@@ -43,3 +43,5 @@ __pycache__/
 /tools/recover.py
 /tools/backup-excludes
 /src/README.md
+
+!/gui/
