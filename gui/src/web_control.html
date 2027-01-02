@@ -1,0 +1,65 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiPER V4 · 원격 제어</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f18;color:#e4edf9;font:14px system-ui}header,footer{padding:11px 2vw;display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#122034}strong{color:#64e1c5}#status{flex:1}main{position:relative;margin:auto;width:100%;max-width:1700px}img{display:block;width:100%}
+button,input,select{font:inherit;color:white;background:#24384e;border:1px solid #5983a6;border-radius:5px;padding:8px 14px;cursor:pointer}
+#controls>*{position:absolute;padding:0;font-size:clamp(9px,1vw,16px)}#controls button{background:transparent;color:transparent;border:1px solid transparent}
+#controls button:hover,#controls button:focus{border:2px solid #50ffde;background:#48efd32b}
+#controls input{padding-left:6px}#controls input,#controls select{background:#192a3d}
+dialog{width:min(540px,90vw);background:#132339;color:white;border:1px solid #7294ab;border-radius:12px;padding:24px}dialog::backdrop{background:#020912b0}
+pre{white-space:pre-wrap;font:15px/1.6 system-ui}#yes{background:#a13c30;margin-left:12px}footer{color:#a3bcd2}#message{color:#ffd38a}#halt{background:#be283e;border:0}
+</style>
+<header><strong>PiPER V4 · 실물 제어</strong><span id="status">연결 중</span><span id="message"></span><button id="halt" hidden>정지 요청</button></header>
+<main><img alt="PiPER GUI"><div id="controls"></div></main>
+<footer>테두리가 표시되는 버튼을 클릭하세요. 화면은 지연될 수 있습니다. 실물 동작 전 현장 감시와 물리 비상정지 수단을 확인하세요. 연결이 끊겨도 진행 중인 동작이 즉시 멈추지는 않습니다.</footer>
+<dialog><h2></h2><pre></pre><button id="no" autofocus>취소</button><button id="yes">확인</button></dialog>
+<script>
+const $=s=>document.querySelector(s), layer=$('#controls'), dialog=$('dialog'), msg=$('#message');
+const client=crypto.randomUUID(), image=$('img');
+let state={},last=0,busy=false,epoch=0,activeDialog='',layout='';
+async function api(data){
+ const r=await fetch('api',{method:'POST',headers:{'Content-Type':'application/json','X-Piper-Client':client},body:JSON.stringify(data),signal:AbortSignal.timeout(2300)});
+ if(!r.ok)throw Error();return r.json();
+}
+async function send(key,value){
+ if(key!=='stop' && (busy||Date.now()-last>1600))return;
+ busy=true;epoch++;
+ try{const res=await api({key,value,token:state.token,dialog:activeDialog});
+ msg.textContent=res.ok?'':'화면 변경 · 다시 확인하세요';
+ if(res.ok && activeDialog){dialog.close();activeDialog=''}
+ }catch{msg.textContent='응답 없음 · 상태 확인 필요. 자동 재전송 없음'}
+ finally{busy=false;epoch++}
+}
+$('#halt').onclick=()=>send('stop');
+$('#yes').onclick=()=>send('yes');
+$('#no').onclick=()=>send(state.dialog.yes?'no':'ok');
+dialog.oncancel=e=>{e.preventDefault();$('#no').click()};
+function draw(s){
+ state=s;last=Date.now();image.src='data:image/jpeg;base64,'+s.img;image.hidden=false;
+ $('#status').textContent=s.active?(s.status+'  '+(s.info||'')):'다른 탭에서 제어 중 · 보기 전용';
+ $('#halt').hidden=!s.buttons.stop;
+ if(s.dialog && activeDialog!==s.dialog.id){
+ activeDialog=s.dialog.id;$('h2').textContent=s.dialog.title;$('pre').textContent=s.dialog.text;
+ $('#yes').hidden=!s.dialog.yes;$('#no').textContent=s.dialog.yes?'취소':'닫기';
+ if(!dialog.open)dialog.showModal();$('#no').focus()
+ }else if(!s.dialog && dialog.open){dialog.close();activeDialog=''}
+ const shape=JSON.stringify(s.buttons);
+ if(layout===shape)return;layout=shape;layer.replaceChildren();
+ for(const [key,b] of Object.entries(s.buttons)){
+ const el=document.createElement(b.options?'select':key==='reference_xy'?'input':'button');
+ el.id='ui-'+key;el.title=b.label;el.setAttribute('aria-label',b.label);
+ if(b.options){b.options.forEach((v,i)=>el.add(new Option(v,i)));el.selectedIndex=b.index;el.onchange=()=>send(key,el.selectedIndex)}
+ else if(key==='reference_xy'){el.placeholder='실측 X,Y (mm)';el.value=b.value||'';el.onchange=()=>send(key,el.value);el.onkeydown=e=>{if(e.key==='Enter')el.blur()}}
+ else el.onclick=()=>send(key);
+ ['left','top','width','height'].forEach((k,i)=>el.style[k]=(100*b.rect[i])+'%');layer.append(el);
+ }
+}
+function stale(){layer.replaceChildren();layout='';image.hidden=true;$('#status').textContent='연결 지연 · 상태 확인 필요';if(dialog.open)dialog.close();activeDialog=''}
+async function poll(){
+ const e=epoch;
+ try{if(!busy){const s=await api(null);if(e===epoch&&s.img)draw(s)}}
+ catch{if(Date.now()-last>1800)stale()}
+ setTimeout(poll,260)
+}
+setInterval(()=>{if(Date.now()-last>2000)stale()},500);poll()
+</script></html>

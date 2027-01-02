@@ -7,10 +7,10 @@ def no_can(event, args):
         raise PermissionError("offline comparison")
 
 sys.addaudithook(no_can)
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1] / "src"
 
 def original():
-    sys.path.insert(0,str(root.parent/"PiPER_Controller"))
+    sys.path.insert(0,str(root.parents[1]/"PiPER_Controller"))
     from scripts.joint_control_window import JointControlWindow
     from PyQt5.QtWidgets import QApplication
     from piper_sdk import C_PiperInterface_V2
