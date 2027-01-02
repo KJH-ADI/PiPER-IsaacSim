@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="414" viewBox="0 0 1040 414" role="img">
+<title>큐브 수에 따른 완주 기록</title>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<rect x="0" y="0" width="1040" height="414" fill="#f6f9fb"/>
+<text x="36" y="47" text-anchor="start" fill="#132f47" font-size="27" font-weight="700">큐브 수에 따른 완주 기록</text>
+<text x="36" y="82" text-anchor="start" fill="#405e73" font-size="18" font-weight="400">Isaac Sim   /   조건별 9판   /   단위는 판</text>
+<rect x="514" y="58" width="17" height="17" fill="#00776f"/>
+<text x="540" y="73" text-anchor="start" fill="#132f47" font-size="19" font-weight="400">경로 연결</text>
+<rect x="693" y="58" width="17" height="17" fill="#ac4e13"/>
+<text x="719" y="73" text-anchor="start" fill="#132f47" font-size="19" font-weight="400">경로 연결 + 완만한 복귀</text>
+<text x="54" y="357" text-anchor="end" fill="#405e73" font-size="18" font-weight="400">0</text>
+<rect x="70" y="351" width="930" height="1" fill="#cbdbe3"/>
+<text x="54" y="285" text-anchor="end" fill="#405e73" font-size="18" font-weight="400">3</text>
+<rect x="70" y="279" width="930" height="1" fill="#cbdbe3"/>
+<text x="54" y="213" text-anchor="end" fill="#405e73" font-size="18" font-weight="400">6</text>
+<rect x="70" y="207" width="930" height="1" fill="#cbdbe3"/>
+<text x="54" y="141" text-anchor="end" fill="#405e73" font-size="18" font-weight="400">9</text>
+<rect x="70" y="135" width="930" height="1" fill="#cbdbe3"/>
+<text x="119" y="387" text-anchor="middle" fill="#132f47" font-size="19" font-weight="400">1개</text>
+<rect x="84" y="135" width="32" height="216" fill="#00776f"/>
+<text x="100" y="127" text-anchor="middle" fill="#00776f" font-size="20" font-weight="700">9</text>
+<rect x="122" y="135" width="32" height="216" fill="#ac4e13"/>
+<text x="138" y="127" text-anchor="middle" fill="#ac4e13" font-size="20" font-weight="700">9</text>
+<text x="223" y="387" text-anchor="middle" fill="#132f47" font-size="19" font-weight="400">2개</text>
+<rect x="188" y="135" width="32" height="216" fill="#00776f"/>
+<text x="204" y="127" text-anchor="middle" fill="#00776f" font-size="20" font-weight="700">9</text>
+<rect x="226" y="135" width="32" height="216" fill="#ac4e13"/>
+<text x="242" y="127" text-anchor="middle" fill="#ac4e13" font-size="20" font-weight="700">9</text>
+<text x="327" y="387" text-anchor="middle" fill="#132f47" font-size="19" font-weight="400">3개</text>
+<rect x="292" y="135" width="32" height="216" fill="#00776f"/>
+<text x="308" y="127" text-anchor="middle" fill="#00776f" font-size="20" font-weight="700">9</text>
+<rect x="330" y="135" width="32" height="216" fill="#ac4e13"/>
+<text x="346" y="127" text-anchor="middle" fill="#ac4e13" font-size="20" font-weight="700">9</text>
+<text x="431" y="387" text-anchor="middle" fill="#132f47" font-size="19" font-weight="400">4개</text>
+<rect x="396" y="159" width="32" height="192" fill="#00776f"/>
+<text x="412" y="151" text-anchor="middle" fill="#00776f" font-size="20" font-weight="700">8</text>
+<rect x="434" y="159" width="32" height="192" fill="#ac4e13"/>
+<text x="450" y="151" text-anchor="middle" fill="#ac4e13" font-size="20" font-weight="700">8</text>
+<text x="535" y="387" text-anchor="middle" fill="#132f47" font-size="19" font-weight="400">5개</text>
+<rect x="500" y="135" width="32" height="216" fill="#00776f"/>
+<text x="516" y="127" text-anchor="middle" fill="#00776f" font-size="20" font-weight="700">9</text>
+<rect x="538" y="159" width="32" height="192" fill="#ac4e13"/>
+<text x="554" y="151" text-anchor="middle" fill="#ac4e13" font-size="20" font-weight="700">8</text>
+<text x="639" y="387" text-anchor="middle" fill="#132f47" font-size="19" font-weight="400">6개</text>
+<rect x="604" y="135" width="32" height="216" fill="#00776f"/>
+<text x="620" y="127" text-anchor="middle" fill="#00776f" font-size="20" font-weight="700">9</text>
+<rect x="642" y="135" width="32" height="216" fill="#ac4e13"/>
+<text x="658" y="127" text-anchor="middle" fill="#ac4e13" font-size="20" font-weight="700">9</text>
+<text x="743" y="387" text-anchor="middle" fill="#132f47" font-size="19" font-weight="400">7개</text>
+<rect x="708" y="159" width="32" height="192" fill="#00776f"/>
+<text x="724" y="151" text-anchor="middle" fill="#00776f" font-size="20" font-weight="700">8</text>
+<rect x="746" y="207" width="32" height="144" fill="#ac4e13"/>
+<text x="762" y="199" text-anchor="middle" fill="#ac4e13" font-size="20" font-weight="700">6</text>
+<text x="847" y="387" text-anchor="middle" fill="#132f47" font-size="19" font-weight="400">8개</text>
+<rect x="812" y="231" width="32" height="120" fill="#00776f"/>
+<text x="828" y="223" text-anchor="middle" fill="#00776f" font-size="20" font-weight="700">5</text>
+<rect x="850" y="279" width="32" height="72" fill="#ac4e13"/>
+<text x="866" y="271" text-anchor="middle" fill="#ac4e13" font-size="20" font-weight="700">3</text>
+<text x="951" y="387" text-anchor="middle" fill="#132f47" font-size="19" font-weight="400">9개</text>
+<rect x="916" y="207" width="32" height="144" fill="#00776f"/>
+<text x="932" y="199" text-anchor="middle" fill="#00776f" font-size="20" font-weight="700">6</text>
+<rect x="954" y="207" width="32" height="144" fill="#ac4e13"/>
+<text x="970" y="199" text-anchor="middle" fill="#ac4e13" font-size="20" font-weight="700">6</text>
+</g>
+</svg>

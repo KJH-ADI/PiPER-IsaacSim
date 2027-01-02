@@ -51,6 +51,9 @@ python examples/test_demo.py
 
 ```bash
 python tools/check_results.py
+python tools/render_results.py --check
 ```
 
-공개한 CSV를 다시 집계한다. 마지막 줄의 `(61, 85.54, 83.89)`는 두 방식 모두 성공한 배치 쌍 수와 평균 작업 시간(초)이다. 시뮬레이션을 새로 실행하지 않는다.
+첫 명령은 공개한 CSV를 다시 집계한다. `07 paired seconds (61, 85.54, 83.89)`의 세 숫자는 두 방식 모두 완주한 배치 쌍 수와 각 방식의 평균 작업 시간(초)이다.
+
+두 번째 명령은 공개한 그래프와 CSV에서 다시 그린 결과를 비교한다. 두 파일에 모두 `OK`가 나오면 일치한다. 새 시뮬레이션이나 실물 장치 연결은 필요 없다.

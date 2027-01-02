@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="455" viewBox="0 0 1040 455" role="img">
+<title>V4.2 실물 시험   /   요청부터 복귀 또는 중단까지</title>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<rect x="0" y="0" width="1040" height="455" fill="#f6f9fb"/>
+<text x="36" y="47" text-anchor="start" fill="#132f47" font-size="27" font-weight="700">V4.2 실물 시험   /   요청부터 복귀 또는 중단까지</text>
+<rect x="38" y="75" width="17" height="17" fill="#00776f"/>
+<text x="64" y="90" text-anchor="start" fill="#132f47" font-size="19" font-weight="400">접근 · 파지</text>
+<rect x="234" y="75" width="17" height="17" fill="#315a97"/>
+<text x="260" y="90" text-anchor="start" fill="#132f47" font-size="19" font-weight="400">인양 · 운반 · 열기</text>
+<rect x="500" y="75" width="17" height="17" fill="#132f47"/>
+<text x="526" y="90" text-anchor="start" fill="#132f47" font-size="19" font-weight="400">준비 자세 복귀</text>
+<rect x="742" y="75" width="17" height="17" fill="#ac4e13"/>
+<text x="768" y="90" text-anchor="start" fill="#132f47" font-size="19" font-weight="400">접근 전 차단</text>
+<rect x="222" y="115" width="1" height="290" fill="#cbdbe3"/>
+<text x="222" y="435" text-anchor="middle" fill="#405e73" font-size="18" font-weight="400">0초</text>
+<rect x="382" y="115" width="1" height="290" fill="#cbdbe3"/>
+<text x="382" y="435" text-anchor="middle" fill="#405e73" font-size="18" font-weight="400">5초</text>
+<rect x="542" y="115" width="1" height="290" fill="#cbdbe3"/>
+<text x="542" y="435" text-anchor="middle" fill="#405e73" font-size="18" font-weight="400">10초</text>
+<rect x="702" y="115" width="1" height="290" fill="#cbdbe3"/>
+<text x="702" y="435" text-anchor="middle" fill="#405e73" font-size="18" font-weight="400">15초</text>
+<rect x="862" y="115" width="1" height="290" fill="#cbdbe3"/>
+<text x="862" y="435" text-anchor="middle" fill="#405e73" font-size="18" font-weight="400">20초</text>
+<text x="38" y="146" text-anchor="start" fill="#132f47" font-size="20" font-weight="700">빨강</text>
+<text x="104" y="146" text-anchor="start" fill="#405e73" font-size="19" font-weight="400">22:46:17</text>
+<rect x="222" y="123" width="319" height="32" fill="#00776f"/>
+<text x="382" y="146" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">10초</text>
+<rect x="542" y="123" width="255" height="32" fill="#315a97"/>
+<text x="670" y="146" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">8초</text>
+<rect x="798" y="123" width="127" height="32" fill="#132f47"/>
+<text x="862" y="146" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">4초</text>
+<text x="939" y="146" text-anchor="start" fill="#132f47" font-size="19" font-weight="700">22초</text>
+<text x="38" y="194" text-anchor="start" fill="#132f47" font-size="20" font-weight="700">초록</text>
+<text x="104" y="194" text-anchor="start" fill="#405e73" font-size="19" font-weight="400">22:46:49</text>
+<rect x="222" y="171" width="319" height="32" fill="#00776f"/>
+<text x="382" y="194" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">10초</text>
+<rect x="542" y="171" width="223" height="32" fill="#315a97"/>
+<text x="654" y="194" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">7초</text>
+<rect x="766" y="171" width="127" height="32" fill="#132f47"/>
+<text x="830" y="194" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">4초</text>
+<text x="907" y="194" text-anchor="start" fill="#132f47" font-size="19" font-weight="700">21초</text>
+<text x="38" y="242" text-anchor="start" fill="#132f47" font-size="20" font-weight="700">노랑</text>
+<text x="104" y="242" text-anchor="start" fill="#405e73" font-size="19" font-weight="400">22:47:54</text>
+<rect x="222" y="219" width="319" height="32" fill="#00776f"/>
+<text x="382" y="242" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">10초</text>
+<rect x="542" y="219" width="223" height="32" fill="#315a97"/>
+<text x="654" y="242" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">7초</text>
+<rect x="766" y="219" width="127" height="32" fill="#132f47"/>
+<text x="830" y="242" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">4초</text>
+<text x="907" y="242" text-anchor="start" fill="#132f47" font-size="19" font-weight="700">21초</text>
+<text x="38" y="290" text-anchor="start" fill="#132f47" font-size="20" font-weight="700">파랑</text>
+<text x="104" y="290" text-anchor="start" fill="#405e73" font-size="19" font-weight="400">22:48:51</text>
+<rect x="222" y="267" width="63" height="32" fill="#ac4e13"/>
+<text x="254" y="290" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">2초</text>
+<text x="299" y="290" text-anchor="start" fill="#ac4e13" font-size="19" font-weight="700">이동 전 중단</text>
+<text x="38" y="338" text-anchor="start" fill="#132f47" font-size="20" font-weight="700">파랑</text>
+<text x="104" y="338" text-anchor="start" fill="#405e73" font-size="19" font-weight="400">22:48:57</text>
+<rect x="222" y="315" width="63" height="32" fill="#ac4e13"/>
+<text x="254" y="338" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">2초</text>
+<text x="299" y="338" text-anchor="start" fill="#ac4e13" font-size="19" font-weight="700">이동 전 중단</text>
+<text x="38" y="386" text-anchor="start" fill="#132f47" font-size="20" font-weight="700">파랑</text>
+<text x="104" y="386" text-anchor="start" fill="#405e73" font-size="19" font-weight="400">22:49:17</text>
+<rect x="222" y="363" width="319" height="32" fill="#00776f"/>
+<text x="382" y="386" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">10초</text>
+<rect x="542" y="363" width="223" height="32" fill="#315a97"/>
+<text x="654" y="386" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">7초</text>
+<rect x="766" y="363" width="159" height="32" fill="#132f47"/>
+<text x="846" y="386" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">5초</text>
+<text x="939" y="386" text-anchor="start" fill="#132f47" font-size="19" font-weight="700">22초</text>
+</g>
+</svg>

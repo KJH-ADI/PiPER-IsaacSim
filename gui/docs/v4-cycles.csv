@@ -1,0 +1,7 @@
+color,start_kst,closed_kst,opened_kst,end_kst,status
+red,22:46:17,22:46:27,22:46:35,22:46:39,returned
+green,22:46:49,22:46:59,22:47:06,22:47:10,returned
+yellow,22:47:54,22:48:04,22:48:11,22:48:15,returned
+blue,22:48:51,,,22:48:53,blocked
+blue,22:48:57,,,22:48:59,blocked
+blue,22:49:17,22:49:27,22:49:34,22:49:39,returned

@@ -35,3 +35,10 @@ for m,win,stable in [('Blend',72,389),('SoftReturn',67,374)]:
     times.append({x['pair']:float(x['seconds']) for x in rows if x['success']=='1'})
 both=times[0].keys() & times[1].keys()
 check('07 paired seconds',(len(both),*(round(statistics.mean(t[k] for k in both),2) for t in times)),(61,85.54,83.89))
+for mode, final, angular in [('Blend', 395, 16), ('SoftReturn', 405, 31)]:
+    audited = [x for x in a if x['name'].endswith('_' + mode)]
+    check(mode + ' final, angular failures',
+          (total(audited, 'final'), total(audited, 'angular')), (final, angular))
+deltas = [times[0][k] - times[1][k] for k in both]
+check('07 pairs faster, mean saved seconds',
+      (sum(d > 0 for d in deltas), round(statistics.mean(deltas), 2)), (61, 1.65))

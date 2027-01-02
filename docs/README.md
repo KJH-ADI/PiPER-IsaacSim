@@ -14,4 +14,9 @@
 | [06　동작과 제어](06_Control.md) | 네 자세로 일곱 단계를 어떻게 수행하나? |
 | [07　문제 해결](07_Troubleshooting.md) | 설치 오류와 의도한 중단을 어떻게 구분하나? |
 
-실물 결과는 [V4.2 검증 기록](../gui/VALIDATION.md), 시뮬레이션 결과는 [Isaac Sim 실험](ISAAC_SIM.md)에서 확인한다. [평가표 재집계](../tools/check_results.py)는 Python 표준 라이브러리만 사용한다.
+실물 결과는 [V4.2 검증 기록](../gui/VALIDATION.md), 시뮬레이션 결과는 [Isaac Sim 실험](ISAAC_SIM.md)에서 확인한다. 저장소 최상위에서 아래 명령을 실행하면 [평가표를 재집계](../tools/check_results.py)하고 [두 그래프](../tools/render_results.py)가 공개된 CSV와 일치하는지 확인할 수 있다. Python 표준 라이브러리만 사용한다.
+
+```bash
+python tools/check_results.py
+python tools/render_results.py --check
+```

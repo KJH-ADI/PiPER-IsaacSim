@@ -4,7 +4,9 @@ PiPER 왼팔이 큐브 하나를 찾아 집고 상자 위에서 놓은 뒤 준�
 
 [**설치하고 실행하기**](docs/02_Installation.md)　·　[**예제와 예상 출력**](examples/README.md)　·　[**전체 안내서**](docs/README.md)
 
-![합성 영상에서 검출한 초록 큐브를 기준 위치와 비교한 뒤 저장된 목표 자세를 재생하는 과정](media/vision-pick.svg)
+![손목 카메라에 잡힌 흰 상자 안의 빨간 큐브와 열린 그리퍼](media/first-placement.jpg)
+
+*초기 실물 시험 · 2026년 12월 27일*　왼쪽은 큐브를 놓은 뒤의 손목 영상이다. 오른쪽은 당시 장치 피드백과 이전 접근 기록이다. [V4.2 작동 화면](gui/README.md)과 [1월 2일 실물 검증](gui/VALIDATION.md)은 별도로 볼 수 있다.
 
 ## 처음 따라 하기
 
@@ -21,7 +23,7 @@ python examples/demo.py --html replay.html
 
 | 연구 | 확인한 결과 | 기록 |
 |---|---|---|
-| [실물 로봇 · V4.2](gui/README.md) | 6회 요청 중 2회는 접근 전 차단, 이동한 4회는 모두 복귀 | [V1–V5 개발 과정](gui/docs/README.md) · [실측표](gui/VALIDATION.md) |
-| [Isaac Sim](docs/ISAAC_SIM.md) | 405개 중 안정적으로 놓인 큐브는 복귀 방식에 따라 389개와 374개 | [단계별 연구](docs/PHASES.md) · [평가표](outputs/Piper108/results.csv) |
+| [실물 로봇 · V4.2](gui/README.md) | 6회 요청 중 2회는 접근 전 차단, 이동한 4회는 모두 복귀 | [V1–V5 개발 과정](gui/docs/README.md) · [6회 실행 그래프](gui/VALIDATION.md) |
+| [Isaac Sim](docs/ISAAC_SIM.md) | 405개 중 안정적으로 놓인 큐브는 복귀 방식에 따라 389개와 374개 | [단계별 연구](docs/PHASES.md) · [배치별 비교](outputs/Piper108/stats.md) |
 
 [실행 코드](gui/src/README.md) · [테스트](gui/tests/README.md) · [릴리스](https://github.com/KJH-ADI/PiPER-IsaacSim/releases) · [V5 연구 계획](gui/docs/V5.md)
