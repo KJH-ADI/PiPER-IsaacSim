@@ -13,6 +13,9 @@ STEPS = (
 )
 
 
+CARRY_Z = Z + 0.100
+
+
 def plan(point, geometry, limits, *, raise_m=0.0):
     solve, fk, _, box = geometry
     x, y, yaw = point
@@ -32,11 +35,15 @@ def plan(point, geometry, limits, *, raise_m=0.0):
         raise ValueError(f"IK unreachable {xy} at {z}")
 
     poses = dict(
-        above_pick=ik((x, y), Z + 0.100, 90 + yaw, 7),
+        above_pick=ik((x, y), CARRY_Z, 90 + yaw, 7),
         pick=ik((x, y), Z + 0.0035 + raise_m, 90 + yaw, 0),
-        above_bin=ik(box[:2], Z + 0.100, 90, 13),
+        above_bin=ik(box[:2], CARRY_Z, 90, 13),
         home=HOME.copy(),
     )
+    for name in ("above_pick", "above_bin"):
+        m = fk(poses[name])
+        if not abs(m[2, 3] + .125 * m[2, 2] - CARRY_Z) <= 1e-5:
+            raise ValueError("이송 높이 계산 오차 초과")
     return poses
 
 

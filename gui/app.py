@@ -373,6 +373,8 @@ class App(W.QWidget):
     def clear_plan(self):
         self.poses = {}
         self.step = 0
+        self.goals = []
+        self.original = None
         self.view.routes = []
         self.view.carried = self.view.placed = False
         self.show_pose(len(NAMES)-1, HOME)
@@ -604,6 +606,10 @@ class App(W.QWidget):
             b.setRange(o - 2, o + 2)
             b.setSingleStep(0.1)
             b.setValue(tcp(self.goals[i])[j] * 1000)
+            if i in (0, 2) and s == "Z":
+                b.setValue(CARRY_Z * 1000)
+                b.setEnabled(False)
+                s = "Z (공통 이송 높이)"
             l.addRow(s, b)
             boxes.append(b)
         l.addRow(button("관절값 다시 계산", d.accept, "go"))
@@ -641,6 +647,7 @@ class App(W.QWidget):
         self.ready.setEnabled(start and hw and ready)
         self.arm_only.setEnabled(start and hw and ready)
         self.stop.setEnabled(isinstance(self.arm, Left) and not self.locked)
+        self.capture.setText("다음 큐브 · 재촬영" if hw and self.step == len(FLOW) else "01   촬영")
         self.capture.setEnabled(idle and (not hw or self.step in (0, len(FLOW))))
         self.reset.setVisible(not hw)
         self.reset.setEnabled(idle)
@@ -657,7 +664,7 @@ class App(W.QWidget):
         )
         a = FLOW[self.step] if self.poses and self.step < len(FLOW) else None
         allowed = not hw or (
-            len(self.points) == 1 and bool(abs(self.points[self.sel][2]) <= 20)
+            len(self.points) == 1 and bool(abs(self.points[self.sel][2]) <= MAX_CUBE_YAW)
         )
         for i, b in enumerate(self.moves + [self.closejaw, self.openjaw]):
             problem = (
@@ -704,7 +711,7 @@ class App(W.QWidget):
                     else "촬영 → 인식 → 자세 계산"
                 )
             elif not allowed:
-                msg = "미리보기 전용 · 실물은 단일 큐브 ±20° 이내"
+                msg = f"미리보기 전용 · 실물은 단일 큐브 ±{MAX_CUBE_YAW:g}° 이내"
             else:
                 msg = "다음   /   " + (
                     NAMES[a] + " 이동"
@@ -1073,7 +1080,7 @@ class App(W.QWidget):
         )
 
     def action(self, a):
-        self.note("작업 이동은 V3에서 실행하지 않습니다.")
+        self.note("작업 이동은 V4에서 실행하지 않습니다.")
 
     def halt(self):
         if not self.arm:
@@ -1103,4 +1110,4 @@ class App(W.QWidget):
 
 
 if __name__ == "__main__":
-    raise SystemExit("V3는 combined.sh로 실행하세요")
+    raise SystemExit("V4는 combined.sh로 실행하세요")

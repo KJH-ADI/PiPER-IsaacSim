@@ -2,7 +2,7 @@
 import json
 import time
 import numpy as np
-from core import compute, estimate, tcp
+from core import compute, estimate, tcp, MAX_CUBE_YAW, yaw_distance
 from piper_a.settings import HOME
 
 MAX_DEVIATION_MM = 5.0
@@ -76,7 +76,7 @@ def measure(frames, limits, reference=None, *, retry=None):
                     or not previous["table_ok"] or not row["table_ok"]
                     or (row["bias"] is None) != (previous["bias"] is None)
                     or np.linalg.norm(np.subtract(row["xy_mm"],previous["xy_mm"])) > 2
-                    or abs(row["yaw_deg"]-previous["yaw_deg"]) > 3):
+                    or yaw_distance(row["yaw_deg"], previous["yaw_deg"]) > 3):
                 retry_errors.append(f"{index}회차 재촬영 중 대상 또는 깊이 변경")
                 break
         rows.append(row)
@@ -115,8 +115,8 @@ def measure(frames, limits, reference=None, *, retry=None):
                   yaw_span_deg=float(np.ptp((yaw-ref+45)%90-45)))
     all_yaw = np.array([r["yaw_deg"] for r in observed])
     report["yaw_span_deg"] = float(np.ptp((all_yaw-ref+45)%90-45))
-    if np.max(abs(all_yaw))>20:
-        reasons.append("회전 ±20° 초과")
+    if not np.all(np.abs(all_yaw) <= MAX_CUBE_YAW):
+        reasons.append(f"회전 ±{MAX_CUBE_YAW:g}° 초과")
     if any(r["votes"][0]<4 for r in valid):
         reasons.append("5장 중 4장 미만 인식 회차 있음")
     if reference is not None:

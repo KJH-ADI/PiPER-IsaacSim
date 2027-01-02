@@ -44,7 +44,7 @@ with (
         arm.src=src
         from manual_steps import move_speed
         step = (0,1,3,4,6)[i]
-        pct = move_speed(step, 5)
+        pct = move_speed(step, 5, 10)
         arm.execute(src, dst, OPEN_MM, pct, "arm", False, task_b=True)
         assert arm.calls[0][0][1][2] == [10,5,5,5,10][i]
         assert not arm.stopped and len(arm.calls) == 1 and spy.call_count == i + 1
@@ -52,18 +52,31 @@ with (
     print("PASS V1 preparation, 5 B transfers, one set each")
 
 from core import FLOW
-from manual_steps import WORK_SPEEDS, endpoints
+from manual_steps import WORK_SPEEDS, LONG_SPEEDS, endpoints
 from pose_file import KEYS
 goals = [p[k] for k in KEYS]
 assert tuple(KEYS) == ("above_pick","pick","above_bin","home")
 assert len(FLOW) == 7
 src, dst, action = endpoints(goals,5)
 assert action == "open" and np.array_equal(src,dst) and np.array_equal(src,p["above_bin"])
-for base in WORK_SPEEDS:
-    rates = []
-    for i in (0,1,3,4,6):
-        src,dst,kind = endpoints(goals,i)
-        mode,_ = enc.controller_b_goal(dst,move_speed(i,base))
-        rates.append(mode[0][1][2])
-    assert rates == [2*base,base,base,base,2*base]
-    print("PASS MOVE J", base, rates)
+for long_pct in LONG_SPEEDS:
+    for base in WORK_SPEEDS:
+        rates = []
+        for i in (0,1,3,4,6):
+            src,dst,kind = endpoints(goals,i)
+            mode,_ = enc.controller_b_goal(dst,move_speed(i,base,long_pct))
+            rates.append(mode[0][1][2])
+        assert rates == [long_pct,base,base,base,long_pct]
+        print("PASS MOVE J", base, rates)
+
+assert max(LONG_SPEEDS) == 20 and max(WORK_SPEEDS) == 5
+for step, pct in [(0,30),(6,50),(1,6),(3,10),(4,20)]:
+    src,dst,_ = endpoints(goals,step)
+    arm = Replay([])
+    try:
+        arm.execute(src,dst,OPEN_MM,pct,'arm',step in (3,4),task_b=True)
+    except RuntimeError as exc:
+        assert '속도 제한' in str(exc) and not arm.calls
+    else:
+        raise AssertionError((step,pct))
+print("PASS 20/5 caps before transmission")

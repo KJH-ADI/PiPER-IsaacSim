@@ -1,6 +1,6 @@
 import env
 from piper_a.settings import ROOT, HOME, OPEN_MM, Z, SIDE, CONFIG
-from piper_a.targets import checked_plan, preflight
+from piper_a.targets import checked_plan, preflight, CARRY_Z
 from piper_a.model import model
 from piper_a.detect import estimate
 import numpy as np
@@ -10,6 +10,14 @@ LIMITS = np.array(
     json.loads((ROOT / "config/follower.json").read_text())["limits_deg_rad_s"]
 )
 GEO = model()
+MAX_CUBE_YAW = 45.0
+
+
+def yaw_distance(a, b):
+    """Square faces repeat every quarter turn."""
+    return abs((a - b + 45) % 90 - 45)
+
+
 FLOW = [0, 1, "close", 0, 2, "open", 3]
 NAMES = ["큐브 위", "집는 위치", "상자 위", "준비 자세"]
 
@@ -33,6 +41,9 @@ def adjust(poses, idx, xyz, limits):
     result = poses.copy()
     key = list(result)[idx]
     q = result[key]
+    if key in ("above_pick", "above_bin"):
+        xyz = np.array(xyz, dtype=float, copy=True)
+        xyz[2] = CARRY_Z
     goal = GEO[1](q)
     from scipy.optimize import least_squares
 

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+if command -v node >/dev/null; then exec node "$@"; fi
+parent=$(readlink "/proc/$PPID/exe" || true)
+case "$parent" in */node) exec "$parent" "$@";; esac
+server=$(dirname "$(dirname "$(dirname "$(readlink -f "$(command -v code)")")")")
+exec "$server/node" "$@"

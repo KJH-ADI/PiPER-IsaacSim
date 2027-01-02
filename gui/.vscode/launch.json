@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PiPER V4 실물 제어 · SSH 브라우저",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "${workspaceFolder}/.vscode/node-runtime",
+      "program": "${workspaceFolder}/.vscode/piper.cjs",
+      "args": [
+        "--live"
+      ],
+      "console": "internalConsole",
+      "outputCapture": "std",
+      "serverReadyAction": {
+        "action": "openIntegratedBrowser",
+        "pattern": "PIPER_READY (http://localhost:[0-9]+/[a-zA-Z0-9_-]+/)",
+        "uriFormat": "%s"
+      }
+    },
+    {
+      "name": "PiPER V4 자동 모의 · 저장 영상",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "${workspaceFolder}/.vscode/node-runtime",
+      "program": "${workspaceFolder}/.vscode/piper.cjs",
+      "args": [
+        "--simulation"
+      ],
+      "console": "internalConsole",
+      "outputCapture": "std",
+      "serverReadyAction": {
+        "action": "openIntegratedBrowser",
+        "pattern": "PIPER_READY (http://localhost:[0-9]+/[a-zA-Z0-9_-]+/)",
+        "uriFormat": "%s"
+      }
+    }
+  ]
+}

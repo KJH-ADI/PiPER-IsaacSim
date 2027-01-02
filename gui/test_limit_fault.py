@@ -119,7 +119,12 @@ with patch.object(d,'identity'), patch.object(d.time,'sleep',lambda _:None):
     assert result[0][1] == arm.home_j2_min == -.036 and arm.calls == 1 and not arm.stop.is_set()
     assert arm.stationary(home_arrival=True)[0][1] == -.036
     assert not d.home_j2_warning(arm.q,1,arm.limits)
-    for offset in ([0,-.015,0,0,0,0],[0,0,.001,0,0,0],[1,0,0,0,0,0]):
+    for value in (-.052, -.2, -.5):
+        sample = arm.q.copy()
+        sample[1] = value
+        assert d.home_j2_warning(sample,0,arm.limits)
+        assert not d.home_j2_warning(sample,1,arm.limits)
+    for offset in ([0,-.465,0,0,0,0],[0,0,.001,0,0,0],[1,0,0,0,0,0]):
         assert not d.home_j2_warning(arm.q+offset,0,arm.limits)
     arm.q[1] = -2.053
     try:
@@ -129,3 +134,22 @@ with patch.object(d,'identity'), patch.object(d.time,'sleep',lambda _:None):
     else:
         raise AssertionError("J2 lower limit bypassed")
 print("PASS recorded HOME arrival, synthetic settling, isolated warning and hard limits")
+
+with patch.object(d,'identity'), patch.object(d.time,'sleep',lambda _:None):
+    recorded = np.loadtxt(ROOT/'logs/manual_1798895567007920438_7.csv', delimiter=',')
+    assert recorded[-1,2] == -.052
+    for transient, stable, ok in ((-.052,-.052,True),(-.5,0,True),(-.501,0,False),(-.3,-.3,False)):
+        arm = ReturnArm()
+        trace = recorded.copy()
+        trace[-1,2] = transient
+        arm.path = iter(trace)
+        arm.q[1] = stable
+        try:
+            q, _ = arm.execute(trace[0,1:7],HOME,trace[0,7],20,'arm',False,task_b=True)
+        except RuntimeError as e:
+            assert not ok and arm.stop.is_set(), e
+            assert isinstance(e,d.JointLimitFault) if transient < -.5 else '미정착' in str(e)
+        else:
+            assert ok and not arm.stop.is_set() and abs(q[1]) <= .2
+            assert arm.home_j2_min == transient
+print("PASS historical 30% trace replayed with 20% mock command, approach to HOME, simulated tails and J2 boundaries")

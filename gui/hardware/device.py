@@ -14,8 +14,10 @@ import numpy as np
 from piper_a.settings import CONFIG, OPEN_MM, HOME
 
 clock = time.monotonic
-MOVE_J_SPEEDS = (1, 2, 3, 5, 10, 20, 30, 40, 50)
+MOVE_J_SPEEDS = (1, 2, 3, 5)
+LONG_SPEEDS = (1, 2, 3, 4, 5, 6, 10, 20)
 DEFAULT_MOVE_J = 5
+HOME_J2_WARNING_DEG = 0.5
 
 
 def require(ok, message):
@@ -224,7 +226,7 @@ class Encoder:
         """Capture the copied controller's output. Only Left.send owns the CAN socket."""
         from scripts.joint_control_window import JointControlWindow
 
-        require(type(pct) is int and pct in (*MOVE_J_SPEEDS, 4, 6), "속도 제한")
+        require(type(pct) is int and pct in LONG_SPEEDS, "속도 제한")
         q = np.asarray(q, dtype=float)
         require(q.shape == (6,) and np.isfinite(q).all(), "관절 목표 오류")
         vals = np.rint(q * 1000).astype(int).tolist()
@@ -334,8 +336,8 @@ def home_j2_warning(q, status, limits):
     """Only an isolated J2 undershoot at a reported HOME arrival."""
     inside = (q >= limits[:, 0]) & (q <= limits[:, 1])
     return (status == 0 and limits[1, 0] == HOME[1] == 0
-            and -0.05 <= q[1] < 0 and np.count_nonzero(~inside) == 1
-            and np.max(np.abs(q - HOME)) <= 0.2)
+            and -HOME_J2_WARNING_DEG <= q[1] < 0 and np.count_nonzero(~inside) == 1
+            and np.all(np.delete(np.abs(q - HOME), 1) <= 0.2))
 
 
 class Left:
@@ -436,7 +438,7 @@ class Left:
                 q, w, *_ = self.read(stationary=True)
             except JointLimitFault as fault:
                 q, w, _, st, _ = fault.sample
-                if not home_arrival or not home_j2_warning(q, st, self.limits):
+                if not home_arrival or abs(q[1]) > 0.2 or not home_j2_warning(q, st, self.limits):
                     raise
                 self.home_j2_min = min(self.home_j2_min, q[1])
             rows.append([*q, w])
@@ -665,6 +667,10 @@ class Left:
         self.goal_batches = 0
         self.home_j2_min = 0.0
         returning_home = task_b and not loaded and np.array_equal(dst, HOME)
+        if task_b:
+            long_move = not loaded and (np.array_equal(src, HOME) or returning_home)
+            allowed = LONG_SPEEDS if long_move else MOVE_J_SPEEDS
+            require(type(pct) is int and pct in allowed, f"작업 구간 속도 제한 · 최대 {max(allowed)}%")
         if ready_only:
             require(
                 action == "arm"
@@ -731,6 +737,7 @@ class Left:
                 self.goal_batches = 1
                 t0 = last_batch = clock()
                 settled = 0
+                j2_transients = 0
                 best = np.abs(dst - src)
                 while clock() - t0 < (30 if ready_only else 120):
                     time.sleep(0.01)
@@ -739,6 +746,10 @@ class Left:
                         stamp > last and clock() - stamp < 0.025, "관절값 갱신 중단"
                     )
                     last = stamp
+                    # A larger isolated undershoot never counts as arrival.
+                    if returning_home and q[1] < -0.2:
+                        j2_transients += 1
+                        require(j2_transients < 10, "복귀 J2 미정착 · 0.2° 초과 10회")
                     # Bound each joint separately, including fixed axes and reversals.
                     distance = abs(q - dst)
                     excess = np.maximum.reduce(

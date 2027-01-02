@@ -10,7 +10,7 @@ if offline:
         sys.argv.remove("--monitor")
     def block_can(event,args):
         if event=="socket.__new__" and args[1]==socket.AF_CAN:
-            raise PermissionError("offline V3")
+            raise PermissionError("offline V4")
     sys.addaudithook(block_can)
 HERE = Path(__file__).resolve().parent
 V1 = HERE
@@ -23,7 +23,7 @@ from scripts.joint_control_window import JointControlWindow
 
 from bus_probe import Probe
 
-from manual_steps import ManualSteps, WORK_SPEEDS
+from manual_steps import ManualSteps, WORK_SPEEDS, LONG_SPEEDS
 
 from playback import Playback
 
@@ -44,8 +44,8 @@ class Combined(Playback, ManualSteps, App):
         self.next_check = 0.0
         self.ui_ready = False
         super().__init__()
-        self.setWindowTitle("PiPER V3   /   손목 카메라와 수동 제어")
-        self.findChild(W.QLabel, "title").setText("PiPER   /   V3.14")
+        self.setWindowTitle("PiPER V4   /   손목 카메라와 수동 제어")
+        self.findChild(W.QLabel, "title").setText("PiPER   /   V4.2")
         for l in self.findChildren(W.QLabel):
             if "MANUAL V1" in l.text():
                 l.hide()
@@ -63,7 +63,7 @@ class Combined(Playback, ManualSteps, App):
         self.range_ref.hide()
         self.transfer=button("04   복사본에 전달 · 모의",self.handoff,"go")
         row.insertWidget(4,self.transfer)
-        self.setWindowTitle("PiPER V3.14   /   자동 모의 · 실물 수동 제어")
+        self.setWindowTitle("PiPER V4.2   /   자동 모의 · 실물 한 사이클 / 단계별 제어")
         self.table.setColumnHidden(10,True)
         for b in [*self.moves,self.openjaw,self.closejaw,self.review]:
             b.hide()
@@ -87,14 +87,19 @@ class Combined(Playback, ManualSteps, App):
         verify_row.addWidget(W.QLabel("베이스 기준 실측"))
         verify_row.addWidget(self.reference_xy)
         verify_row.addWidget(self.verify)
+        self.long_speed = W.QComboBox()
         self.work_speed = W.QComboBox()
-        for pct in WORK_SPEEDS:
-            self.work_speed.addItem(f"{pct} %", pct)
-        self.work_speed.setCurrentIndex(self.work_speed.findData(5))
-        self.work_speed.setToolTip("첫 접근과 최종 복귀는 설정의 2배 · 나머지 팔 이동은 설정값 · 검증 반복 송신은 1% 고정")
-        self.work_speed.currentIndexChanged.connect(lambda _: self.sync())
-        verify_row.addWidget(W.QLabel("작업 속도"))
-        verify_row.addWidget(self.work_speed)
+        for box, label, choices, default, hint in (
+            (self.long_speed, "긴 이동", LONG_SPEEDS, 10, "첫 접근 · 최종 복귀 · 기본 10% · 최대 20% (실물 미검증)"),
+            (self.work_speed, "짧은 이동", WORK_SPEEDS, 5, "하강 · 인양 · 상자 위 이동 · 최대 5%"),
+        ):
+            for pct in choices:
+                box.addItem(f"{pct} %", pct)
+            box.setCurrentIndex(box.findData(default))
+            box.setToolTip(hint)
+            box.currentIndexChanged.connect(lambda _: self.sync())
+            verify_row.addWidget(W.QLabel(label))
+            verify_row.addWidget(box)
         self.repeat_goal = W.QCheckBox("검증 접근 · 1% 반복 송신")
         self.repeat_goal.toggled.connect(lambda _: self.manual_sync() if self.ui_ready else None)
         self.repeat_goal.setToolTip("실측 검증을 통과한 첫 접근만 적용 · 새 이동 피드백마다 같은 목표 전송 · 실기 미검증")
@@ -107,7 +112,9 @@ class Combined(Playback, ManualSteps, App):
         self.rehearse = button("모의", self.simulate_next)
         self.sim_reset = button("모의 종료", self.end_simulation)
         self.manual = button("실물", self.manual_next, "manual")
-        for control in (self.auto_preview, self.rehearse, self.sim_reset, self.manual):
+        self.cycle_button = button("실물 자동 1회", lambda: self.manual_next(automatic=True), "manual")
+        self.cycle_button.setAutoDefault(False)
+        for control in (self.auto_preview, self.rehearse, self.sim_reset, self.manual, self.cycle_button):
             self.manual_row.addWidget(control)
         self.recheck = button("파지 재확인 · 이동 없음", self.recheck_hold)
         self.recheck.setToolTip("15개 중 14개 이상, 마지막 5개 모두 기준 충족 필요 · 폭 이탈과 과부하는 허용하지 않습니다. 닫기나 인양 명령은 보내지 않습니다.")
@@ -137,6 +144,16 @@ class Combined(Playback, ManualSteps, App):
             self.home_window.setParent(self, C.Qt.Window)
         self.home_window.show()
         self.home_window.raise_()
+
+    def photo(self, preview=False):
+        from core import FLOW
+        if self.arm and self.step == len(FLOW):
+            if self.busy or self.locked or self.child or self.sharing:
+                return
+            self.reference_xy.clear()
+            self.note("다음 큐브 · 준비 자세에서 새 촬영 및 자세 계산")
+            preview = True
+        super().photo(preview=preview)
 
     def reference_changed(self):
         if self.verified_trial and not self.busy and self.step == 0:
@@ -370,7 +387,7 @@ class Combined(Playback, ManualSteps, App):
         self.exit_b.setEnabled(not self.busy)
         self.sample.setVisible(not self.arm)
         active=self.child is not None
-        self.legend.setText("모의 미리보기 · 실물은 단계별 확인")
+        self.legend.setText("실물 한 사이클 또는 단계별 확인")
         self.progress.setText("4개 전달 완료" if active and self.accepted else "목표 4개 계산" if self.poses else "촬영 및 인식")
         self.transfer.setEnabled(bool(self.poses) and not (active or preview or self.busy or self.locked))
         for b in [*self.moves,self.openjaw,self.closejaw,self.review]:
@@ -380,9 +397,10 @@ class Combined(Playback, ManualSteps, App):
         self.work_speed.setEnabled(bool(self.arm) and not (
             self.busy or active or self.sim_step or self.locked or self.sharing
             or preview or self.session_readonly or self.step == 7))
-        self.repeat_goal.setEnabled(self.work_speed.currentData() == 1 and bool(self.verified_trial) and not (
+        self.long_speed.setEnabled(self.work_speed.isEnabled())
+        self.repeat_goal.setEnabled(self.long_speed.currentData() == 1 and bool(self.verified_trial) and not (
             self.busy or self.step or active or self.sim_step or self.locked or self.sharing))
-        if not self.verified_trial or self.step or self.work_speed.currentData() != 1:
+        if not self.verified_trial or self.step or self.long_speed.currentData() != 1:
             self.repeat_goal.setChecked(False)
         self.reference_xy.setEnabled(not (self.busy or self.step or active))
         self.verify.setEnabled(bool(self.arm) and not (self.busy or self.locked or active or preview or self.step or self.sim_step))
@@ -414,7 +432,7 @@ class Combined(Playback, ManualSteps, App):
         if self.sim_step or self.child or self.session_readonly or self.sharing or self.preview_rows is not None:
             self.off_button.setEnabled(False)
         if self.child:
-            self.status.setText("별도 창에서 모의 검증 중 · V3 조작 잠금")
+            self.status.setText("별도 창에서 모의 검증 중 · V4 조작 잠금")
         elif self.sharing:
             self.status.setText(self.block_reason + " · 송신 차단")
         elif self.session_readonly:
